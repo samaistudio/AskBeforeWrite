@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}Log, AskBeforeWrite{% endblock %}
+{% block main %}
+<h1>Log</h1>
+{% if problem %}
+<p class="problem" role="alert">The log was damaged or changed. {{ problem }}. Please stop and find out why.</p>
+{% else %}
+<p class="lead">{{ count }} entries, checked just now. No gap and no changed line.</p>
+<p>To notice later if entries were removed from the end, note this somewhere outside this computer: <code>{{ count }}:{{ last[:16] }}</code></p>
+{% endif %}
+<ol class="log">
+{% for e in entries %}
+  <li><span class="number">{{ e.number }}</span><span class="when">{{ e.at[:16]|replace("T", " ") }} UTC</span>
+    <span class="what"><strong>{{ e.event }}</strong> {{ e.who }}{% if e.details.get('proposal') %}, <a href="/proposal/{{ e.details.proposal }}">proposal {{ e.details.proposal }}</a>{% endif %}{% if e.details.get('kind') %}, {{ e.details.kind }}{% endif %}{% if 'records' in e.details %}, {{ e.details.records|length }} record{{ '' if e.details.records|length == 1 else 's' }}{% endif %}{% if e.details.get('reason') %}: {{ e.details.reason }}{% endif %}</span></li>
+{% endfor %}
+</ol>
+{% if count > 200 %}<p class="quiet">Only the newest 200 entries are shown. All are in the file log.jsonl.</p>{% endif %}
+{% endblock %}

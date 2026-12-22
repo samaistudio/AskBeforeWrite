@@ -1,0 +1,61 @@
+# What the AI agent may do in Odoo.
+# Everything that is not written here is closed.
+# After a change, run "askbeforewrite check" and restart the desk.
+
+company: Musterrad GmbH
+currency: EUR
+
+limits:
+  records_per_read: 20        # in one question
+  records_per_day: 1000
+  waiting_at_once: 5          # proposals that wait for a person
+  proposals_per_day: 30
+  proposal_valid_hours: 24
+
+records:
+
+  customer:
+    odoo_model: res.partner
+    only_where:
+      customer_rank: {at_least: 1}
+    may_read: [name, street, zip, city, phone, email, comment]
+    may_change:
+      phone: yes
+      email: {password_again: yes}
+      street: yes
+      zip: yes
+      city: yes
+    may_create:
+      name: {longest: 80}
+      phone: yes
+      email: yes
+      street: yes
+      zip: yes
+      city: yes
+    always_set:
+      is_company: true
+      customer_rank: 1
+
+  product:
+    odoo_model: product.template
+    may_read: [name, list_price]
+    may_change:
+      list_price: {at_least: 10, at_most: 5000, change_at_most_percent: 10}
+
+  supplier bill:
+    odoo_model: account.move
+    only_where:
+      move_type: {is: in_invoice}
+    may_read: [ref, partner_id, invoice_date, invoice_date_due, amount_total, state, narration]
+    may_change:
+      invoice_date_due: yes
+    change_only_where:
+      state: {is: draft}
+      amount_total: {at_most: 5000}
+
+  bank account:
+    odoo_model: res.partner.bank
+    title_from: partner_id    # the page shows whose account it is
+    may_read: [acc_number, partner_id]
+    may_change:
+      acc_number: {password_again: yes}

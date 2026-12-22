@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+{% block title %}Proposal {{ p.id }}, AskBeforeWrite{% endblock %}
+{% block main %}
+{% if problem %}<p class="problem" role="alert">{{ problem }}</p>{% endif %}
+{% if p.state != "waiting" %}
+<div class="outcome {{ p.state }}">
+  <strong>{{ states[p.state] }}</strong>
+  <p>{{ p.result or "Nothing was changed in Odoo." }}{% if p.decided_by %} Decided by {{ p.decided_by }}, {{ p.decided|moment }}.{% endif %}</p>
+  {% if p.note %}<p>Note: {{ p.note }}</p>{% endif %}
+</div>
+{% endif %}
+{% if not p.content %}
+<h1>Proposal {{ p.id }}</h1>
+<p>The contents were erased. The log still shows when it was proposed and who decided.</p>
+{% else %}
+<p class="kicker">Proposal {{ p.id }}, {{ "new " if p.action == "create" else "" }}{{ p.kind }}{% if p.record_id %} number {{ p.record_id }} in Odoo{% endif %}</p>
+<h1>{{ p.content.title }}</h1>
+
+{% for row in p.content.rows %}
+<section class="change">
+  <h2>{{ row.label }}</h2>
+  <dl class="values{% if row.before is none %} single{% endif %}">
+    {% if row.before is not none %}<div><dt>Now</dt><dd>{{ row.before }}</dd></div>{% endif %}
+    <div class="new"><dt>{{ "Proposed" if row.before is not none else "Value" }}</dt><dd>{{ row.after }}</dd></div>
+  </dl>
+  {% for warning in row.warnings %}<p class="problem">{{ warning }}</p>{% endfor %}
+  {% if row.source.found %}
+  <div class="source found">
+    <h3>Where this value comes from</h3>
+    {% for place in row.source.places %}
+    <p>The agent read it here: {{ place.kind }} {{ place.label }}, field {{ place.field }}, {{ place.at|moment }}.</p>
+    <blockquote>{{ place.text }}</blockquote>
+    {% endfor %}
+    <p class="advice">Anyone who can send you such a text can write a value into it. If it matters, call a number you already know.</p>
+  </div>
+  {% elif row.source.found is false %}
+  <div class="source"><p>This value is not in any text the agent recently read in Odoo. It comes from the conversation, from another tool, or from the agent itself.</p></div>
+  {% elif row.after != "empty" %}
+  <div class="source"><p>The source of this value could not be checked.</p></div>
+  {% endif %}
+</section>
+{% endfor %}
+
+<section>
+  <h2>What the agent says</h2>
+  <p class="says">{{ p.content.reason }}</p>
+  <p class="quiet">Nobody checked this sentence. Proposed by agent {{ p.agent }}, {{ p.created|moment }}.</p>
+</section>
+
+<section>
+  <h2>{{ "The rest of the record" if p.action == "change" else "Also set" }}{% if p.action == "change" %}, as it was when proposed{% endif %}</h2>
+  <dl class="around">
+    {% for item in p.content.around %}
+    <div{% if item.long %} class="long"{% endif %}><dt>{{ item.label }}</dt><dd>{{ item.value }}</dd></div>
+    {% endfor %}
+  </dl>
+</section>
+
+{% if p.state == "waiting" %}
+<form method="post" action="/proposal/{{ p.id }}" class="decide">
+  <input type="hidden" name="check" value="{{ person.check }}">
+  <input type="hidden" name="mark" value="{{ p.mark }}">
+  {% if password_again %}
+  <label for="password">Your password again, because the rules ask for it here</label>
+  <input id="password" name="password" type="password" autocomplete="current-password">
+  {% endif %}
+  <label for="note">Note to the agent, if you reject</label>
+  <input id="note" name="note" maxlength="300" autocomplete="off">
+  <div class="buttons">
+    <button class="main" name="decision" value="approve">Approve and save in Odoo</button>
+    <button class="second" name="decision" value="reject">Reject</button>
+  </div>
+  <p class="quiet">Nothing has changed in Odoo so far. If the record changes before you decide, nothing is saved. This ends {{ p.ends|moment }}.</p>
+</form>
+{% endif %}
+{% endif %}
+{% endblock %}

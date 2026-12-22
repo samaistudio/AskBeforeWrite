@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "askbeforewrite"
+version = "0.1.0"
+description = "Lets an AI agent read and propose in Odoo, while a person decides about every change"
+readme = "README.md"
+requires-python = ">=3.12"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Sam Zeidi" }]
+dependencies = [
+  "mcp==2.4.0",
+  "httpx2>=2.18",
+  "starlette>=1.11",
+  "uvicorn>=0.58",
+  "python-multipart>=0.0.37",
+  "jinja2>=3.1.6",
+  "pyyaml>=6.0.2",
+]
+
+[project.optional-dependencies]
+test = ["pytest>=9"]
+
+[project.scripts]
+askbeforewrite = "askbeforewrite.cli:main"
+
+[tool.setuptools]
+packages = ["askbeforewrite"]
+
+[tool.setuptools.package-data]
+askbeforewrite = ["templates/*.html", "static/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

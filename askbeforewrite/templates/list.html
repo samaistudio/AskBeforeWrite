@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block title %}{{ heading }}, AskBeforeWrite{% endblock %}
+{% block main %}
+<h1>{{ heading }}</h1>
+{% if not proposals %}
+<p class="lead">{% if tab == "waiting" %}Nothing is waiting. The agent has not proposed anything new.{% else %}Nothing was decided yet.{% endif %}</p>
+{% endif %}
+<ul class="list">
+{% for p in proposals %}
+  <li>
+    <a href="/proposal/{{ p.id }}">
+      {% if p.content %}
+      <strong>{{ p.content.title }}</strong>
+      <span>{{ "New " if p.action == "create" else "" }}{{ p.kind }}, {% for row in p.content.rows %}{{ row.label }}{% if row.before is not none %} from {{ row.before|truncate(40) }} to{% endif %} {{ row.after|truncate(40) }}{% if not loop.last %}, {% endif %}{% endfor %}</span>
+      {% else %}
+      <strong>Proposal {{ p.id }}</strong>
+      <span>The contents were erased.</span>
+      {% endif %}
+      <small>{% if p.state == "waiting" %}Proposed {{ p.created|moment }} by agent {{ p.agent }}{% else %}{{ states[p.state] }}{% if p.decided_by %}, {{ p.decided_by }}{% endif %}, {{ (p.decided or p.ends)|moment }}{% endif %}</small>
+    </a>
+  </li>
+{% endfor %}
+</ul>
+{% endblock %}

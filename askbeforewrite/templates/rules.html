@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}Rules, AskBeforeWrite{% endblock %}
+{% block main %}
+<h1>What the agent may do</h1>
+<p class="lead">This page is made from the rules file. It can only be changed there.</p>
+{% for heading, lines in parts %}
+<section>
+  <h2>{{ heading }}</h2>
+  <ul class="plainlist">{% for line in lines %}<li>{{ line }}</li>{% endfor %}</ul>
+</section>
+{% endfor %}
+{% endblock %}

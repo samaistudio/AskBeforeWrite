@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}Sign in, AskBeforeWrite{% endblock %}
+{% block main %}
+<h1>Sign in</h1>
+<p class="lead">For people who decide about changes. An agent cannot sign in here.</p>
+{% if wrong %}<p class="problem" role="alert">{{ wrong }}</p>{% endif %}
+<form method="post" action="/login" class="stack narrow">
+  <label for="name">Name</label>
+  <input id="name" name="name" autocomplete="username" required autofocus>
+  <label for="password">Password</label>
+  <input id="password" name="password" type="password" autocomplete="current-password" required>
+  <button class="main">Sign in</button>
+</form>
+{% endblock %}

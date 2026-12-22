@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{% block title %}AskBeforeWrite{% endblock %}</title>
+<link rel="stylesheet" href="/static/page.css">
+</head>
+<body>
+<header>
+  <div class="bar">
+    <p class="name">AskBeforeWrite <span>{{ company }}</span></p>
+    {% if person %}
+    <form method="post" action="/logout"><input type="hidden" name="check" value="{{ person.check }}"><span class="who">{{ person.name }}</span> <button class="plain">Sign out</button></form>
+    {% endif %}
+  </div>
+  {% if person %}
+  <nav>
+    {% for key, address, label in [("waiting", "/", "Waiting"), ("decided", "/decided", "Decided"), ("rules", "/rules", "Rules"), ("log", "/log", "Log")] %}
+    <a href="{{ address }}"{% if tab is defined and tab == key %} aria-current="page"{% endif %}>{{ label }}</a>
+    {% endfor %}
+  </nav>
+  {% endif %}
+</header>
+<main>
+{% block main %}{% endblock %}
+</main>
+</body>
+</html>

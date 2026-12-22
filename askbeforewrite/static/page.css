@@ -1,0 +1,74 @@
+:root{--paper:#fbfaf7;--ink:#1f2321;--soft:#5b625e;--line:#d9d8d1;--panel:#f1f0ea;--accent:#1f5c47;--new:#e3eee6;--warn:#8a2f1d;--warnbg:#f8e9e3;color-scheme:light dark}
+@media(prefers-color-scheme:dark){:root{--paper:#161816;--ink:#e9e9e3;--soft:#a5aca6;--line:#343834;--panel:#1f2220;--accent:#8cc7ab;--new:#22342b;--warn:#f0a893;--warnbg:#3a2019}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.5 system-ui,-apple-system,"Segoe UI",sans-serif;overflow-wrap:anywhere}
+header{border-bottom:1px solid var(--line)}
+.bar,nav,main{max-width:46rem;margin:0 auto;padding-left:1.25rem;padding-right:1.25rem}
+.bar{padding-top:.6rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:3.5rem}
+.name{margin:0;font-weight:650}
+.name span{display:block;font-weight:400;font-size:.85rem;color:var(--soft)}
+.bar form{margin:0;font-size:.9rem;text-align:right}
+.who{color:var(--soft);margin-right:.5rem}
+nav{display:flex;gap:1.5rem}
+nav a{color:var(--soft);text-decoration:none;min-height:44px;display:flex;align-items:center;border-bottom:3px solid transparent}
+nav a[aria-current]{color:var(--ink);border-color:var(--accent)}
+main{padding-top:2rem;padding-bottom:4rem}
+h1{font-size:1.75rem;line-height:1.2;margin:0 0 .75rem}
+h2{font-size:1.1rem;margin:0 0 .5rem}
+h3{font-size:1rem;margin:0 0 .25rem}
+p{margin:0 0 .75rem}
+a{color:var(--accent)}
+section{margin:0 0 2rem}
+.lead,.quiet,.kicker{color:var(--soft)}
+.quiet,.kicker{font-size:.9rem}
+.kicker{margin-bottom:.25rem}
+.problem{background:var(--warnbg);color:var(--warn);padding:.75rem 1rem}
+.outcome{border-left:4px solid var(--soft);background:var(--panel);padding:.9rem 1rem;margin-bottom:1.75rem}
+.outcome.done{border-color:var(--accent)}
+.outcome.outdated,.outcome.failed,.outcome.unclear{border-color:var(--warn)}
+.outcome p{margin:.25rem 0 0}
+.list,.plainlist,.log{list-style:none;margin:0;padding:0}
+.list li{border-top:1px solid var(--line)}
+.list li:last-child{border-bottom:1px solid var(--line)}
+.list a{display:grid;gap:.15rem;padding:1rem 0;color:inherit;text-decoration:none}
+.list a:hover strong{text-decoration:underline}
+.list small{color:var(--soft);font-size:.85rem}
+.plainlist li{padding:.35rem 0;border-top:1px solid var(--line)}
+.values{display:grid;grid-template-columns:1fr 1fr;margin:0;border:1px solid var(--line)}
+.values.single{grid-template-columns:1fr}
+.values div{padding:.8rem 1rem}
+.values .new{background:var(--new)}
+dt{color:var(--soft);font-size:.85rem}
+dd{margin:0;white-space:pre-wrap}
+.values dd{font-size:1.2rem;font-weight:600}
+.source{border:1px solid var(--line);border-top:0;padding:.8rem 1rem;font-size:.95rem}
+.source p:last-child{margin:0}
+blockquote{margin:0 0 .75rem;padding:.6rem .8rem;background:var(--panel);white-space:pre-wrap}
+.advice{font-weight:600}
+.says{white-space:pre-wrap;margin-bottom:.25rem}
+.around{margin:0}
+.around div{display:grid;grid-template-columns:11rem 1fr;gap:1rem;padding:.4rem 0;border-top:1px solid var(--line)}
+label{display:block;font-weight:600;margin-bottom:.25rem}
+input:not([type=hidden]){width:100%;min-height:44px;padding:.5rem .7rem;font:inherit;color:inherit;background:var(--paper);border:1px solid var(--soft);margin-bottom:1rem}
+button{font:inherit;min-height:44px;padding:.5rem 1.1rem;cursor:pointer;border:1px solid var(--ink);border-radius:0}
+.main{background:var(--ink);color:var(--paper);font-weight:600}
+main.main{background:none}
+.second{background:transparent;color:var(--ink)}
+.plain{border:0;background:none;color:var(--accent);text-decoration:underline;padding:.5rem 0}
+.narrow{max-width:22rem}
+.decide{background:var(--panel);padding:1.25rem;margin:0 0 2rem}
+.decide .quiet{margin:1rem 0 0}
+.buttons{display:flex;gap:.75rem;flex-wrap:wrap}
+:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.log li{display:grid;grid-template-columns:3rem 10.5rem 1fr;gap:.5rem;padding:.45rem 0;border-top:1px solid var(--line);font-size:.92rem}
+.number,.when{color:var(--soft);font-variant-numeric:tabular-nums}
+code{background:var(--panel);padding:.1rem .35rem}
+@media(max-width:36rem){
+.values{grid-template-columns:1fr}
+.around div{grid-template-columns:1fr;gap:0}
+.log li{grid-template-columns:2.5rem 1fr}
+.log .what{grid-column:2}
+.buttons button{width:100%}
+nav{justify-content:space-between;gap:.5rem}
+.who{display:none}
+}
